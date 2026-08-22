@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Autonomous Email-to-Action Agent
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <div>
+            <h1>Autonomous Email Agent</h1>
+
+            <p>
+                AI-powered email classification and action automation
+            </p>
+        </div>
+
+        <div
+            id="health"
+            class="health"
+        >
+            Checking...
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Total Emails</span>
+                <strong id="total-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed</span>
+                <strong id="completed-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Human Review</span>
+                <strong id="review-count">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Failed</span>
+                <strong id="failed-count">0</strong>
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Process Email</h2>
+
+                    <p>
+                        Submit an email to the AI agent.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="email-form">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>
+                            Sender
+                        </label>
+
+                        <input
+                            id="sender"
+                            type="email"
+                            placeholder="sender@example.com"
+                            required
+                        >
+                    </div>
+
+
+                    <div>
+                        <label>
+                            Subject
+                        </label>
+
+                        <input
+                            id="subject"
+                            type="text"
+                            placeholder="Email subject"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div>
+                    <label>
+                        Email Body
+                    </label>
+
+                    <textarea
+                        id="body"
+                        rows="5"
+                        placeholder="Enter the email content..."
+                        required
+                    ></textarea>
+                </div>
+
+
+                <button type="submit">
+                    Process Email
+                </button>
+
+            </form>
+
+
+            <div
+                id="result"
+                class="result hidden"
+            ></div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>Processed Emails</h2>
+
+                    <p>
+                        AI classifications and actions
+                    </p>
+                </div>
+
+                <button
+                    id="refresh-button"
+                    class="secondary-button"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Subject</th>
+                            <th>Intent</th>
+                            <th>Confidence</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="email-table-body">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
+
